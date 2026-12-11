@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F1 · TELEMETRY — визуальная лаборатория Формулы-1</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div id="intro">
+  <div class="lights"><div><i></i><i></i></div><div><i></i><i></i></div><div><i></i><i></i></div><div><i></i><i></i></div><div><i></i><i></i></div></div>
+  <p id="introTxt">ПОДГОТОВКА К СТАРТУ</p><small>нажмите, чтобы пропустить</small>
+</div>
+
+<header class="top">
+  <div class="logo">F1<b>TELEMETRY</b></div>
+  <nav id="nav">
+    <a data-s="home">Старт</a><a data-s="race">Гонка</a><a data-s="globe">Глобус</a>
+    <a data-s="dyn">Династии</a><a data-s="duel">Дуэль</a><a data-s="ai">ИИ-2026</a>
+  </nav>
+  <div class="live"><span class="dot"></span><span id="clock">LIVE</span></div>
+</header>
+
+<main>
+<section id="home" class="sec">
+  <div class="hero">
+    <canvas id="warp"></canvas>
+    <div class="hero-txt">
+      <small>ДАННЫЕ · СКОРОСТЬ · ИСТОРИЯ</small>
+      <h1>FORMULA 1<span id="heroSub">на скорости данных</span></h1>
+      <p>Гонки, пилоты, трассы и прогноз ИИ на сезон 2026 — в одной живой панели.</p>
+      <div class="cta"><button data-go="race">▶ Запустить реплей гонки</button><button class="ghost" data-go="globe">Открыть глобус</button></div>
+    </div>
+  </div>
+  <div class="kpis" id="kpis"></div>
+  <div class="two">
+    <div class="panel"><h3>Легенды · победы</h3><div id="topD" class="hbars"></div></div>
+    <div class="panel"><h3>Команды · победы</h3><div id="topT" class="hbars"></div></div>
+  </div>
+</section>
+
+<section id="race" class="sec">
+  <div class="bar">
+    <select id="rYear"></select><select id="rRace"></select>
+    <button id="rPlay" class="ico">❚❚</button>
+    <div class="seg" id="rSpeed"><button data-v="1">1×</button><button data-v="2" class="on">2×</button><button data-v="4">4×</button><button data-v="8">8×</button></div>
+    <input type="range" id="rScrub" min="0" max="1000" value="0">
+    <button id="rRand" class="ghost">🎲 случайная</button>
+  </div>
+  <div class="race-grid">
+    <div class="panel stage"><canvas id="rCv"></canvas>
+      <div class="hud"><div id="rLap">ЛАП 1</div><div id="rName"></div></div>
+      <div id="rBanner"></div>
+    </div>
+    <div class="panel"><h3>Позиции в гонке</h3><div id="rBoard"></div></div>
+  </div>
+  <p class="note">Движение болидов — симуляция по реальным данным: стартовая решётка, время финиша, число кругов и причины схода. Контур трассы схематичный (генерируется для каждой трассы).</p>
+</section>
+
+<section id="globe" class="sec">
+  <div class="bar"><label>Маршрут сезона</label><select id="gYear"></select><span id="gInfo"></span><select id="gPick"></select></div>
+  <div class="globe-grid">
+    <div class="panel stage"><canvas id="gCv"></canvas><div id="gTip" class="tip"></div></div>
+    <div class="panel" id="gSide"></div>
+  </div>
+</section>
+
+<section id="dyn" class="sec">
+  <div class="panel"><h3>Река побед · толщина потока = число побед команды в сезоне</h3>
+    <canvas id="sCv"></canvas><div id="sTip" class="tip"></div><div id="sLeg" class="chips"></div></div>
+  <div class="panel"><div class="bar"><h3>Гонка легенд</h3>
+    <select id="bMetric"><option value="wins">Победы</option><option value="podiums">Подиумы</option><option value="poles">Поул-позиции</option><option value="points">Очки</option></select>
+    <button id="bPlay" class="ico">❚❚</button><input type="range" id="bYear" min="0" max="100" value="0"></div>
+    <canvas id="bCv"></canvas></div>
+</section>
+
+<section id="duel" class="sec">
+  <div class="bar"><input list="dl" id="dA" placeholder="Пилот A"><span class="vs">VS</span><input list="dl" id="dB" placeholder="Пилот B"><div id="chips" class="chips"></div></div>
+  <datalist id="dl"></datalist>
+  <div class="duel-grid">
+    <div class="panel" id="dStats"></div>
+    <div class="panel"><canvas id="dRadar"></canvas><div id="dLeg" class="chips"></div></div>
+    <div class="panel" id="dH2H"></div>
+  </div>
+  <div class="panel"><h3>Очки по сезонам (кружки — победы)</h3><canvas id="dLine"></canvas></div>
+</section>
+
+<section id="ai" class="sec">
+  <div class="ai-grid">
+    <div class="panel"><h3>Прогноз чемпионата 2026</h3><div id="aRank"></div></div>
+    <div class="panel"><div class="bar"><h3>Гран-при:</h3><select id="aRound"></select></div><div id="aPodium"></div><div id="aGrid"></div></div>
+  </div>
+  <div class="panel"><h3>Лаборатория модели</h3><div id="mTiles" class="tiles"></div>
+    <div class="lab">
+      <div><h4>Матрица ошибок · попадание в топ-10</h4><div id="mConf"></div></div>
+      <div><h4>Факт vs прогноз · 2025</h4><canvas id="mReg"></canvas></div>
+      <div><h4>Кластеры пилотов</h4><canvas id="mCl"></canvas><div id="mLeg" class="chips"></div></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>F1 · TELEMETRY — Flask + SQLite + Canvas · данные: Formula1_Project_Complete.xlsx</footer>
+<script src="/static/app.js"></script>
+</body>
+</html>
